@@ -268,6 +268,11 @@ function MemoryCard ({
     disabled,
 }) {
 
+    /* Read the memory itself, not just the action */
+    const label = [memory.description, memory.date, memory.location]
+        .filter(Boolean)
+        .join(", ") + (isLastMemory ? "" : ". Next memory");
+
     /* Image Memory - Polaroid */
     if (hasImage) {
 
@@ -296,7 +301,8 @@ function MemoryCard ({
                 style={{
                     zIndex: 10 - position,
                 }}
-                aria-label={isTopCard ? "Swipe to next memory" : undefined}
+                aria-label={isTopCard ? label : undefined}
+                aria-hidden={!isTopCard}
             >
 
                 {/* Data and Location Container */}
@@ -364,7 +370,8 @@ function MemoryCard ({
             style={{
                 zIndex: 10 - position,
             }}
-            aria-label={isTopCard ? "Swipe to next memory" : undefined}
+            aria-label={isTopCard ? label : undefined}
+            aria-hidden={!isTopCard}
         >
 
             {/* Postcard Memory - Left Side*/}

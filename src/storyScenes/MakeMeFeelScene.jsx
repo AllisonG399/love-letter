@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+
+/* Stage that follows each typing stage */
+const nextStage = {
+    0: 1,
+    2: 3,
+    3: 4,
+    5: 6,
+};
 
 export default function MakeMeFeelScene({
     theWayYou = "",
@@ -10,7 +18,10 @@ export default function MakeMeFeelScene({
 
     const [stage, setStage] = useState(0);
     const [displayText, setDisplayText] = useState("");
-    const [isTyping, setIsTyping] = useState(false);
+    const [isTyping, setIsTyping] = useState(true);
+
+    // With reduced motion, show each line at once instead of typing it
+    const reduceMotion = useReducedMotion();
 
     /* Typewriter */
     useEffect(() => {
@@ -39,10 +50,6 @@ export default function MakeMeFeelScene({
                 return;
         }
 
-        /* Reset displayed text */
-        setDisplayText("");
-        setIsTyping(true);
-
         /* Start typewriter */
         let index = 0;
         let interval;
@@ -52,7 +59,7 @@ export default function MakeMeFeelScene({
 
             interval = setInterval(() => {
 
-                index++;
+                index = reduceMotion ? textToType.length : index + 1;
 
                 setDisplayText(
                     textToType.slice(0, index)
@@ -61,27 +68,19 @@ export default function MakeMeFeelScene({
                 if (index >= textToType.length) {
 
                     clearInterval(interval);
-                    setIsTyping(false);
-
-                    if (stage === 0) {
-                    setStage(1);
-                    }
 
                     if (stage === 2) {
-                    setStage(3);
+                        /* "Makes Me Feel..." starts typing right away */
+                        setDisplayText("");
+                    } else {
+                        setIsTyping(false);
                     }
 
-                    if (stage === 3) {
-                    setStage(4);
-                    }
-
-                    if (stage === 5) {
-                    setStage(6);
-                    }
+                    setStage(nextStage[stage]);
                 }
             }, 60);
 
-        }, 800);
+        }, reduceMotion ? 0 : 800);
 
         return () => {
             clearTimeout(delay);
@@ -92,23 +91,18 @@ export default function MakeMeFeelScene({
         stage,
         theWayYou,
         makeMeFeel,
+        reduceMotion,
     ]);
 
 
     /* Reveal Button */
     const handleReveal = () => {
 
-        /* First cover */
-        if (stage === 1) {
-            setStage(2);
-            return;
-        }
-
-
-        /* Second cover */
-        if (stage === 4) {
-            setStage(5);
-            return;
+        /* First cover (stage 1) or second cover (stage 4) */
+        if (stage === 1 || stage === 4) {
+            setDisplayText("");
+            setIsTyping(true);
+            setStage(stage + 1);
         }
     };
 
