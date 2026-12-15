@@ -284,7 +284,6 @@
   right: 16px;
   width: 50px;
   height: 50px;
-  background-image: url('/assets/icons/stamp.png');
   border: 2px dashed #fff; /* gives stamp feel */
   border-radius: 6px;
   background-repeat: no-repeat;
@@ -310,4 +309,20 @@
 /* Fade out animation */
 @keyframes fadeOut {
   to { opacity: 0; visibility: hidden; }
+}
+
+/* Reduced motion: no flap flip, letter shows in its open position */
+@media (prefers-reduced-motion: reduce) {
+  .envelope-flap,
+  .envelope-view.open .envelope-flap,
+  .said-envelope-wrapper .front-flap-envelope {
+    transition: none;
+  }
+
+  .envelope.open .letter,
+  .envelope-view.open .letter {
+    animation: none;
+    opacity: 1;
+    transform: translateY(-20%);
+  }
 }

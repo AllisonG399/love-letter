@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 
 import Landing from './pages/Landing';
 import CreateMessage from './pages/CreateMessage';
@@ -62,17 +63,21 @@ export default function App() {
   };
 
   return (
-    <div className="app">
-      <Navbar 
-        currentRoute={route}
-        hasUnsavedChanges={hasUnsavedChanges}
-      />
+    // reducedMotion="user" turns off movement in Framer Motion animations
+    // when the visitor has reduced motion enabled (fades still play)
+    <MotionConfig reducedMotion="user">
+      <div className="app">
+        <Navbar 
+          currentRoute={route}
+          hasUnsavedChanges={hasUnsavedChanges}
+        />
 
-      <main>
-        {renderPage()}
-      </main>
+        <main>
+          {renderPage()}
+        </main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
 const sparkleMap = {
   hearts: "❤️",
@@ -18,6 +19,9 @@ const sparkleMap = {
 
 export default function Sparkles({ type = "hearts", count = 80 }) {
   const [sparkles, setSparkles] = useState([]);
+
+  // With reduced motion, skip straight to the settled pile
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     let mounted = true;
@@ -60,8 +64,13 @@ export default function Sparkles({ type = "hearts", count = 80 }) {
             fontSize: `${sparkle.size}px`,
             opacity: 0,
             bottom: `${sparkle.startBottom}%`,
-            animation: `riseAndFall ${sparkle.riseDuration + sparkle.fallDuration}s ease forwards`,
-            animationDelay: `${sparkle.fallDelay}s`,
+            animationName: "riseAndFall",
+            animationDuration: reduceMotion
+              ? "0.01s"
+              : `${sparkle.riseDuration + sparkle.fallDuration}s`,
+            animationTimingFunction: "ease",
+            animationFillMode: "forwards",
+            animationDelay: reduceMotion ? "0s" : `${sparkle.fallDelay}s`,
             "--horizontal-offset": `${sparkle.horizontalOffset}px`,
           }}
         >

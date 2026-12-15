@@ -96,24 +96,25 @@ src/
 ├── pages/          Landing, CreateMessage, CreateStory, ViewMessage, ViewStory
 ├── storyScenes/    IntroScene, MakeMeFeelScene, MemoriesScene,
 │                   FavoriteThingsScene, ToBeSaidScene
-├── components/
-│   ├── animations/ StoryCover, Sparkles, MainHearts, FullScreenHearts
-│   ├── Navbar.jsx
-│   └── Footer.jsx
-├── utils/          encode.js, compressImage.js
+├── components/     StoryPlayer, Envelope, PasscodeGate, RevealOverlay,
+│   │               ExpirationBanner, InvalidCard, Navbar, Footer
+│   └── animations/ StoryCover, Sparkles, MainHearts, FullScreenHearts
+├── hooks/          useExpiration
+├── utils/          encode, getCardFromURL, compressImage, color, formatTime
 ├── styles/
 └── assets/
 ```
 
-Each story scene is its own component that gets its data as props and calls `onComplete` when the recipient has finished it. The viewer keeps the scenes in an array, so adding a scene means writing the component and adding one entry.
+Each story scene is its own component that gets its data as props and calls `onComplete` when the recipient has finished it. `StoryPlayer` keeps the scenes in an array, so adding a scene means writing the component and adding one entry. The same player runs both the recipient's view and the live preview on the create page.
 
 ## Accessibility
 
 - Every form field has a label, and validation errors are tied to their fields with `aria-invalid` and `aria-describedby`.
 - The "leave this page?" modal traps focus, closes on Escape, and returns focus to whatever opened it.
 - Scene changes and the expiration time are announced to screen readers.
+- The letter and memory text are readable by screen readers, not just visible.
 - Decorative hearts, sparkles, and emoji are hidden from screen readers.
-- The landing page animations respect the reduced-motion setting.
+- With reduced motion turned on, movement is removed: the letter appears without rising, the typewriter text shows at once, and the sparkles appear already settled.
 
 ## Security note
 
@@ -122,7 +123,6 @@ The passcode is a nice touch, not real protection. All of the card data, includi
 ## Known limitations
 
 - Story Cards with photos make long links. Some messaging apps cut off very long URLs.
-- The story scenes don't respect the reduced-motion setting yet.
 - Expiration is checked in the browser, so it's a soft limit.
 
 ## What I learned
