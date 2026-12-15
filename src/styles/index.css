@@ -12,6 +12,7 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: clip; /* decorative hearts can spread past the screen edge */
 }
 
 /* App's <main> and each page's wrapper */
@@ -252,7 +253,7 @@ button {
         z-index: 5;
         }
         100% {
-        transform: translateX(var(--horizontal-offset)) translateY(200px); /* fallen lower */
+        transform: translateX(var(--horizontal-offset)) translateY(250px); /* lands below the taller phone letter */
         opacity: 0.8;
         z-index: 5;
         animation-timing-function: ease-out;

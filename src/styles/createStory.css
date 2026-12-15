@@ -619,11 +619,13 @@ Memories
     align-items: center;
 }
 
+/* Cards stack on top of each other, centered in the stack */
 .memory-card {
     position: absolute; 
-    margin-top: 0px;
+    margin: 0 auto;
     top: 0; 
     left: 0; 
+    right: 0;
     width: 100%; 
     transform-origin: center center; 
     cursor: grab; 
@@ -712,7 +714,6 @@ Memories
     text-align: left; 
     display: flex;
     flex-direction: row;
-    position: relative;
 } 
 
 
