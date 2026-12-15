@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTimers } from "../hooks/useTimers";
 import { faHeart } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
@@ -37,6 +38,14 @@ export default function MemoriesScene({
 
     const [currentMemory, setCurrentMemory] = useState(0); 
     const [isAnimating, setIsAnimating] = useState(false);
+    const later = useTimers();
+
+    /* Updates immediately, so the click that follows a mouse swipe
+       can't advance a second card */
+    const advancingRef = useRef(false);
+
+    /* 1 = card leaves to the right, -1 = to the left */
+    const [exitDirection, setExitDirection] = useState(1);
 
     /* Current Memory */
     const memory = memories[currentMemory];
@@ -44,16 +53,18 @@ export default function MemoriesScene({
     /* Advance Memory */
     const advanceMemory = () => {
 
-        if (isAnimating) {
+        if (advancingRef.current) {
             return;
         }
 
+        advancingRef.current = true;
         setIsAnimating(true);
 
         if (currentMemory < memories.length - 1) {
             setCurrentMemory((previous) => previous + 1);
 
-            setTimeout(() => {
+            later(() => {
+                advancingRef.current = false;
                 setIsAnimating(false);
             }, 600);
 
@@ -61,7 +72,8 @@ export default function MemoriesScene({
         }
 
         /* Last memory */
-        setTimeout(() => {
+        later(() => {
+            advancingRef.current = false;
             setIsAnimating(false);
             onComplete?.(true);
         }, 500);
@@ -74,8 +86,20 @@ export default function MemoriesScene({
         const swipeVelocity = Math.abs(info.velocity.x);
 
         if (swipeDistance > 60 || swipeVelocity > 400) {
+            setExitDirection(Math.sign(info.offset.x || info.velocity.x) || 1);
             advanceMemory();
         }
+    };
+
+    /* Click Handler (clicked cards always leave to the right) */
+    const handleCardClick = () => {
+
+        if (advancingRef.current) {
+            return;
+        }
+
+        setExitDirection(1);
+        advanceMemory();
     };
 
     /* Card Stack */
@@ -131,17 +155,17 @@ export default function MemoriesScene({
             },
         }),
 
-        exit: {
-            x: 600,
+        exit: (direction) => ({
+            x: 600 * direction,
             y: -100,
-            rotate: 18,
+            rotate: 18 * direction,
             opacity: 0,
 
             transition: {
                 duration: 0.6,
                 ease: "easeIn",
             },
-        },
+        }),
     };
 
     /* Render */
@@ -183,7 +207,7 @@ export default function MemoriesScene({
                 aria-labelledby="memories-heading"
             >
 
-                <AnimatePresence>
+                <AnimatePresence custom={exitDirection}>
                     {visibleMemories
                         .slice()
                         .reverse()
@@ -206,7 +230,7 @@ export default function MemoriesScene({
                                     variants={cardVariants}
                                     stamps={stamps}
                                     onSwipe={handleDragEnd}
-                                    onAdvance={advanceMemory}
+                                    onAdvance={handleCardClick}
                                     disabled={!isTopCard || isAnimating}
                                 />
                             );

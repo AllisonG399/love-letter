@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useTimers } from "../hooks/useTimers";
 
 import envelopeIcon from '../assets/icons/valentine_envelope.png';
 import storyBookIcon from '../assets/icons/valentine_card.png';
@@ -7,12 +8,24 @@ import storyBookIcon from '../assets/icons/valentine_card.png';
 import { FullScreenHearts } from "../components/animations/FullScreenHearts";
 import { MainHearts } from "../components/animations/MainHearts";
 
+// The intro only plays once per browser session
+const INTRO_SEEN_KEY = "loveLetterIntroSeen";
+
+function hasSeenIntro() {
+  try {
+    return sessionStorage.getItem(INTRO_SEEN_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
 export default function ValentinesLanding() {
-  const skipIntroOnLoad = new URLSearchParams(window.location.search).get("skipIntro") === "true";
+  const [skipIntroOnLoad] = useState(hasSeenIntro);
 
   const [stage, setStage] = useState(skipIntroOnLoad ? 3 : 0);
   const [fadeOut, setFadeOut] = useState(false);
   const [introVisible, setIntroVisible] = useState(!skipIntroOnLoad);
+  const later = useTimers();
 
   // Detect user's operating system reduced-motion preference
   const reduceMotion = useReducedMotion();
@@ -23,6 +36,12 @@ export default function ValentinesLanding() {
   useEffect(() => {
     if (skipIntroOnLoad) {
       return;
+    }
+
+    try {
+      sessionStorage.setItem(INTRO_SEEN_KEY, "true");
+    } catch {
+      // Storage unavailable (private mode), intro will just play again
     }
 
     timersRef.current = [
@@ -50,7 +69,7 @@ export default function ValentinesLanding() {
 
     setFadeOut(true);
 
-    setTimeout(() => {
+    later(() => {
       setStage(3);
       setIntroVisible(false);
     }, 1000);

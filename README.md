@@ -71,6 +71,7 @@ Link -> decode -> check fields -> check expiration -> passcode -> card
 - Framer Motion
 - pako
 - Font Awesome
+- Vitest
 - GitHub Pages (via `gh-pages`)
 
 ## Running locally
@@ -86,6 +87,7 @@ Other scripts:
 npm run build    # production build in dist/
 npm run preview  # serve the production build
 npm run lint     # ESLint
+npm test         # unit tests (Vitest)
 npm run deploy   # publish dist/ to GitHub Pages
 ```
 
@@ -99,8 +101,9 @@ src/
 ├── components/     StoryPlayer, Envelope, PasscodeGate, RevealOverlay,
 │   │               ExpirationBanner, InvalidCard, Navbar, Footer
 │   └── animations/ StoryCover, Sparkles, MainHearts, FullScreenHearts
-├── hooks/          useExpiration
+├── hooks/          useExpiration, useTimers
 ├── utils/          encode, getCardFromURL, compressImage, color, formatTime
+│                   (+ .test.js files for each except compressImage)
 ├── styles/
 └── assets/
 ```
@@ -122,7 +125,7 @@ The passcode is a nice touch, not real protection. All of the card data, includi
 
 ## Known limitations
 
-- Story Cards with photos make long links. Some messaging apps cut off very long URLs.
+- Story Cards with photos make long links. Some messaging apps cut off very long URLs, so the create page shows a note when a link is long.
 - Expiration is checked in the browser, so it's a soft limit.
 
 ## What I learned

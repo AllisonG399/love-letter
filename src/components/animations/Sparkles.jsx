@@ -24,11 +24,10 @@ export default function Sparkles({ type = "hearts", count = 80 }) {
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    let mounted = true;
+    const timers = [];
 
     for (let i = 0; i < count; i++) {
-      setTimeout(() => {
-        if (!mounted) return;
+      timers.push(setTimeout(() => {
         setSparkles((prev) => [
           ...prev,
           {
@@ -42,11 +41,11 @@ export default function Sparkles({ type = "hearts", count = 80 }) {
             startBottom: Math.random() * 20 + 60, // random start height %
           },
         ]);
-      }, Math.random() * 1000); // random delay for creation
+      }, Math.random() * 1000)); // random delay for creation
     }
 
     return () => {
-      mounted = false;
+      timers.forEach(clearTimeout);
     };
   }, [count]);
 

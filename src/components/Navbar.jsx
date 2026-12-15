@@ -27,13 +27,7 @@ export default function Navbar({
         const normalizedCurrentRoute = currentRoute || "#/";
 
         // Don't do anything if already on this page
-        if (
-            destination === normalizedCurrentRoute ||
-            (
-                destination === "/" &&
-                normalizedCurrentRoute === "#/"
-            )
-        ) {
+        if (destination === normalizedCurrentRoute) {
             return;
         }
 
@@ -53,27 +47,17 @@ export default function Navbar({
 
     // Perform navigation
     const navigate = (destination) => {
-
-        if (destination === "/") {
-            const basePath = window.location.pathname.endsWith("/")
-                ? window.location.pathname
-                : `${window.location.pathname}/`;
-
-            window.location.href = `${basePath}?skipIntro=true`;
-            return;
-        }
-
         window.location.hash = destination;
     };
 
     // When modal opens, move focus to the Cancel button
     useEffect(() => {
         if (showConfirmModal) {
-            setTimeout(() => {
+            const timer = setTimeout(() => {
                 cancelButtonRef.current?.focus();
             }, 0);
 
-            return;
+            return () => clearTimeout(timer);
         }
 
         triggerRef.current?.focus();
@@ -178,9 +162,9 @@ export default function Navbar({
 
                     {/* Logo */}
                     <a 
-                        href="/?skipIntro=true"
+                        href="#/"
                         className="logo"
-                        onClick={(event) => handleNavigation(event, "/")}
+                        onClick={(event) => handleNavigation(event, "#/")}
                     >
                         Love Letter
                     </a>
@@ -189,9 +173,9 @@ export default function Navbar({
 
                         {/* Home */}
                         <a
-                            href="/?skipIntro=true"
+                            href="#/"
                             className={currentRoute === "#/" ? "active" : ""}
-                            onClick={(event) => handleNavigation(event, "/")}
+                            onClick={(event) => handleNavigation(event, "#/")}
                             aria-current={currentRoute === "#/" ? "page" : undefined}
                         >
                             Home

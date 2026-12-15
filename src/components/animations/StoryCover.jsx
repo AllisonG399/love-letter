@@ -112,28 +112,6 @@ const heartVariants = {
 			},
 		},
 	},
-
-	exitDown: {
-		closed: {
-			opacity: 1,
-			x: 0,
-			y: 0,
-			rotate: 20,
-			scale: 1,
-		},
-
-		open: {
-			opacity: 0,
-			x: 0,
-			y: 100,
-			rotate: 20,
-			scale: 0.7,
-			transition: {
-				duration: 0.8,
-				ease: "easeInOut",
-			},
-		},
-	},
 };
 
 const emoji = ["💗", "🤍", "💕"];
@@ -234,10 +212,7 @@ function generateHearts() {
 
 			top: `${tempTop}%`,
 
-			/* Slightly smaller range on mobile */
-			size: isMobile
-				? Math.floor(Math.random() * 5) + 2
-				: Math.floor(Math.random() * 5) + 2,
+			size: Math.floor(Math.random() * 5) + 2,
 
 			index:
 				Math.floor(Math.random() * 10) + 1,

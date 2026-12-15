@@ -1,11 +1,15 @@
 import { useState, useEffect, useRef } from 'react';
 import { encodeData } from '../utils/encode';
+import { useTimers } from '../hooks/useTimers';
 import Sparkles from "../components/animations/Sparkles";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash, faSquareXmark } from "@fortawesome/free-solid-svg-icons";
 import { compressImage } from "../utils/compressImage";
 
 import StoryPlayer from "../components/StoryPlayer";
+
+/* Links longer than this can get cut off by some messaging apps */
+const LONG_LINK_LENGTH = 2000;
 
 const initialForm = {
     to: "",
@@ -37,6 +41,7 @@ export default function CreateStory({
 }) {
 
     const [form, setForm] = useState(initialForm);
+    const later = useTimers();
     const [showPasscode, setShowPasscode] = useState(false);
 
 
@@ -443,9 +448,9 @@ export default function CreateStory({
 
             setLinkCopied(true);
 
-            setTimeout(() => {
-                    setLinkCopied(false);
-                }, 5000);
+            later(() => {
+                setLinkCopied(false);
+            }, 5000);
         } catch (error) {
             console.error("Failed to copy link:", error);
         }
@@ -1048,6 +1053,18 @@ export default function CreateStory({
                                 Share the link and passcode with your recipient to view the card.
                             </p>
 
+                            {/* Photos make links long enough for some apps to cut off */}
+                            {generatedLink.length > LONG_LINK_LENGTH && (
+                                <p
+                                    id="long-link-note"
+                                    className="generated-link-description"
+                                >
+                                    This link is long because of the photos. Some messaging apps
+                                    cut off long links, so if it doesn't open for your recipient,
+                                    try sending it by email or removing a photo.
+                                </p>
+                            )}
+
                             <label 
                                 className="generated-link-label"
                                 htmlFor="generated-link"
@@ -1059,6 +1076,11 @@ export default function CreateStory({
                                 id="generated-link"
                                 type="text"
                                 value={generatedLink}
+                                aria-describedby={
+                                    generatedLink.length > LONG_LINK_LENGTH
+                                        ? "long-link-note"
+                                        : undefined
+                                }
                                 readOnly
                                 className="generated-link"
                             />
