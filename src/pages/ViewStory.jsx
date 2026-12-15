@@ -45,7 +45,7 @@ export default function ViewStory() {
 
   	return (
 
-		<main className="view-message">
+		<div className="page view-message">
 
 			{/* Hero */}
 			<section className="hero view-hero view-story-hero">
@@ -102,6 +102,6 @@ export default function ViewStory() {
 					Send a Love Letter Back!
 				</button>
 			</div>
-		</main>
+		</div>
   	);
 }

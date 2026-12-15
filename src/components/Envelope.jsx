@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef, useState } from "react";
 import Sparkles from "./animations/Sparkles";
 import { lightenColor, darkenColor } from "../utils/color";
 
@@ -16,6 +17,31 @@ export default function Envelope({
   onToggle,
   className = "",
 }) {
+  const letterRef = useRef(null);
+  const [hasMore, setHasMore] = useState(false);
+
+  /* Show the "scroll for more" hint while part of the letter is hidden */
+  const checkForMore = useCallback(() => {
+    const letter = letterRef.current;
+
+    if (!letter) {
+      return;
+    }
+
+    setHasMore(letter.scrollTop + letter.clientHeight < letter.scrollHeight - 4);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen || !letterRef.current) {
+      return;
+    }
+
+    const observer = new ResizeObserver(checkForMore);
+    observer.observe(letterRef.current);
+
+    return () => observer.disconnect();
+  }, [isOpen, checkForMore]);
+
   return (
     <section className="message-display">
 
@@ -60,10 +86,20 @@ export default function Envelope({
 
           {/* Letter Content */}
           {isOpen && (
-            <div className="letter">
+            <div
+              ref={letterRef}
+              className="letter"
+              onScroll={checkForMore}
+            >
               <p>Dear {to},</p>
               <p>{message}</p>
               <p>Sincerely, {from}</p>
+
+              {hasMore && (
+                <span className="letter-more-hint">
+                  Scroll to read more
+                </span>
+              )}
             </div>
           )}
         </div>

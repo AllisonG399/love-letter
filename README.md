@@ -1,10 +1,12 @@
 # Love Letter
 
+[![CI](https://github.com/AllisonG399/love-letter/actions/workflows/ci.yml/badge.svg)](https://github.com/AllisonG399/love-letter/actions/workflows/ci.yml)
+
 A React app for making a digital love letter and sending it as a link.
 
 **Live demo:** https://allisong399.github.io/love-letter/
 
-![Opening a Static Card](docs/demo.gif)
+![Playing through a Story Card](docs/demo.gif)
 
 There are two kinds of cards:
 
@@ -91,6 +93,8 @@ npm test         # unit tests (Vitest)
 npm run deploy   # publish dist/ to GitHub Pages
 ```
 
+Every push and pull request runs lint, tests, and the build on GitHub Actions.
+
 ## Project structure
 
 ```text
@@ -134,3 +138,7 @@ The passcode is a nice touch, not real protection. All of the card data, includi
 - Fitting a whole app's state into a URL and validating it on the way back in
 - Using Framer Motion variants and `AnimatePresence` for enter and exit animations
 - Making a custom modal accessible (focus trapping, Escape, focus restore)
+
+## License
+
+[MIT](LICENSE)

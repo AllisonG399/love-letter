@@ -14,7 +14,8 @@ body {
     flex-direction: column;
 }
 
-main {
+/* App's <main> and each page's wrapper */
+main, .page {
     flex: 1;
     display: flex;
     flex-direction: column;

@@ -49,6 +49,7 @@
 .icon {
   width: 75px;
   height: 48px;
+  object-fit: contain;
 }
 
 /* Floating Hearts */

@@ -5,6 +5,27 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Love Letter</title>
+    <meta name="description" content="Write a love letter or an interactive story card and send it as a private, passcode-protected link." />
+
+    <!-- Link previews (the card itself lives in the URL hash, so previews never show its contents) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Love Letter" />
+    <meta property="og:description" content="A love letter or interactive story card, sent as a private, passcode-protected link." />
+    <meta property="og:url" content="https://allisong399.github.io/love-letter/" />
+    <meta property="og:image" content="https://allisong399.github.io/love-letter/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Love Letter home page with Static Card and Story Card options" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Loaded without blocking the first paint; text shows in a fallback font until it arrives -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Manrope:wght@200..800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Manrope:wght@200..800&display=swap" />
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
