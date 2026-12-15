@@ -1310,3 +1310,14 @@ Said Scene
 
 
 }
+.view-story-nav-btn:disabled {
+    cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .view-story-nav-btn:disabled:hover {
+        transform: none;
+        box-shadow: none;
+        border: 1px solid transparent;
+    }
+}

@@ -96,13 +96,12 @@ function getCardFromURL() {
 }
 
 export default function ViewMessage() {
-  const initialCard = getCardFromURL();
+  // Decode the card once, not on every render
+  const [initialCard] = useState(getCardFromURL);
+  const { card, invalid } = initialCard;
 
   const [isOpen, setIsOpen] = useState(false);
-  const [card, setCard] = useState(initialCard.card);
-
   const [expired, setExpired] = useState(initialCard.expired);
-  const [invalid, setInvalid] = useState(initialCard.invalid);
 
   // Password
   const [enteredPasscode, setEnteredPasscode] = useState(""); // Entered password
@@ -110,24 +109,19 @@ export default function ViewMessage() {
   const [passcodeError, setPasscodeError] = useState("");     // Wrong password alert
   const [unlocked, setUnlocked] = useState(false);            // Toggling unlocking card
 
-  const [timeLeft, setTimeLeft] = useState(null);
-  const [expirationAnnouncement, setExpirationAnnouncement] = useState("");
+  const [timeLeft, setTimeLeft] = useState(() =>
+    card ? card.expiresAt - Date.now() : null
+  );
+  const [expirationAnnouncement] = useState(() =>
+    card ? `This Love Letter expires in ${formatTime(card.expiresAt - Date.now())}.` : ""
+  );
 
   const [showReveal, setShowReveal] = useState(false);
-  const [showCard, setShowCard] = useState(false);
 
     useEffect(() => {
         if (!card) {
             return;
         }
-
-        const initialTimeLeft = card.expiresAt - Date.now();
-
-        setTimeLeft(initialTimeLeft);
-
-        setExpirationAnnouncement(
-            `This Love Letter expires in ${formatTime(initialTimeLeft)}.`
-        );
 
         const interval = setInterval(() => {
             const remaining = card.expiresAt - Date.now();

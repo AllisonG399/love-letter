@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Sparkles from "../components/animations/Sparkles";
 
@@ -13,7 +13,6 @@ export default function ToBeSaidScene({
     const [currentNote, setCurrentNote] = useState(0);
     const [visibleNotes, setVisibleNotes] = useState([]);
     const [isComplete, setIsComplete] = useState(false);
-    const [showSparkles, setShowSparkles] = useState(false);
 
      /* Opens envelope for select duration
         adds to be said note to top of stack
@@ -38,6 +37,12 @@ export default function ToBeSaidScene({
 
         setCurrentNote((previous) => previous + 1);
 
+        // Last note revealed
+        if (currentNote + 1 === toBeSaid.length) {
+            setIsComplete(true);
+            onComplete?.(true);
+        }
+
         // Open envelope
         setIsOpened(true);
 
@@ -46,19 +51,6 @@ export default function ToBeSaidScene({
             setIsOpened(false);
         }, 1000);
     };
-
-    useEffect(() => {
-
-        if ( toBeSaid.length > 0 && visibleNotes.length === toBeSaid.length) {
-            setShowSparkles(true);
-            setIsComplete(true);
-            onComplete?.(true);
-        }
-    }, [
-        visibleNotes,
-        toBeSaid.length,
-        onComplete,
-    ]);
 
     return (
 
@@ -155,7 +147,7 @@ export default function ToBeSaidScene({
                 className="said-sparkles-container"
                 aria-hidden="true"
             >
-                {showSparkles && (
+                {isComplete && (
                     <Sparkles type={sparkle} />
                 )}
             </div>

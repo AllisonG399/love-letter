@@ -10,7 +10,7 @@ import { MainHearts } from "../components/animations/MainHearts";
 export default function ValentinesLanding() {
   const skipIntroOnLoad = new URLSearchParams(window.location.search).get("skipIntro") === "true";
 
-  const [stage, setStage] = useState(0);
+  const [stage, setStage] = useState(skipIntroOnLoad ? 3 : 0);
   const [fadeOut, setFadeOut] = useState(false);
   const [introVisible, setIntroVisible] = useState(!skipIntroOnLoad);
 
@@ -22,9 +22,8 @@ export default function ValentinesLanding() {
 
   useEffect(() => {
     if (skipIntroOnLoad) {
-      setStage(3);
       return;
-    };
+    }
 
     timersRef.current = [
       setTimeout(() => setStage(1), 2000), // show subtitle

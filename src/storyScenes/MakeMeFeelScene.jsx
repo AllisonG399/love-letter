@@ -45,11 +45,12 @@ export default function MakeMeFeelScene({
 
         /* Start typewriter */
         let index = 0;
+        let interval;
 
         /* Delay before typing starts */
         const delay = setTimeout(() => {
 
-            const interval = setInterval(() => {
+            interval = setInterval(() => {
 
                 index++;
 
@@ -80,13 +81,11 @@ export default function MakeMeFeelScene({
                 }
             }, 60);
 
-            /* Store interval so cleanup can clear it */
-            return () => clearInterval(interval);
-
         }, 800);
 
         return () => {
             clearTimeout(delay);
+            clearInterval(interval);
         };
 
     }, [

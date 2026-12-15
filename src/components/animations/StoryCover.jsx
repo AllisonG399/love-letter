@@ -255,12 +255,11 @@ export default function StoryCover({
   	onComplete,
 }) {
 
-  	const [heart, setHeart] = useState([]);
-
   	/* Generate initial hearts */
-	useEffect(() => {
-		setHeart(generateHearts());
+  	const [heart, setHeart] = useState(generateHearts);
 
+	/* Regenerate hearts when crossing the mobile breakpoint */
+	useEffect(() => {
 		let isMobile = window.innerWidth <= 600;
 		let resizeTimer;
 
