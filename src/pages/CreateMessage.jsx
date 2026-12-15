@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { encodeData } from '../utils/encode';
+import { useTimers } from '../hooks/useTimers';
 import { lightenColor, darkenColor } from '../utils/color';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
@@ -20,6 +21,7 @@ export default function CreateMessage({
 }) {
 
   const [form, setForm] = useState(initialForm);
+  const later = useTimers();
   const [showPasscode, setShowPasscode] = useState(false);
 
   const [isPreviewing, setIsPreviewing] = useState(false);
@@ -264,7 +266,7 @@ export default function CreateMessage({
 
       setLinkCopied(true);
 
-      setTimeout(() => {
+      later(() => {
         setLinkCopied(false);
       }, 5000);
     } catch (error) {

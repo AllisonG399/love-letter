@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTimers } from "../hooks/useTimers";
 import Sparkles from "../components/animations/Sparkles";
 import { lightenColor, darkenColor } from "../utils/color";
 
@@ -14,6 +15,7 @@ export default function ToBeSaidScene({
     const [currentNote, setCurrentNote] = useState(0);
     const [visibleNotes, setVisibleNotes] = useState([]);
     const [isComplete, setIsComplete] = useState(false);
+    const later = useTimers();
 
      /* Opens envelope for select duration
         adds to be said note to top of stack
@@ -48,7 +50,7 @@ export default function ToBeSaidScene({
         setIsOpened(true);
 
         // Automatically close envelope
-        setTimeout(() => {
+        later(() => {
             setIsOpened(false);
         }, 1000);
     };

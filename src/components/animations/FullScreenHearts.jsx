@@ -11,7 +11,7 @@ export function FullScreenHearts() {
   );
 
   return (
-    <div className="intro-floating-hearts">
+    <div className="intro-floating-hearts" aria-hidden="true">
       {hearts.map((heart, i) => (
         <span
           key={i}

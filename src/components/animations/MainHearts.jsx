@@ -1,13 +1,15 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
 export function MainHearts() {
   const [hearts, setHearts] = useState([]);
 
   useEffect(() => {
+    const removeTimers = new Set();
+
     // Generate a new heart every 400ms
     const interval = setInterval(() => {
       const newHeart = {
-        id: Math.random().toString(36).substr(2, 9),
+        id: Math.random().toString(36).slice(2, 11),
         size: Math.random() * 8 + 24,
         left: Math.random() * 90 + 5,
         duration: Math.random() * 3 + 8, // 8-11 seconds float duration
@@ -16,16 +18,22 @@ export function MainHearts() {
       setHearts((prev) => [...prev, newHeart]);
 
       // Remove the heart after its animation duration
-      setTimeout(() => {
+      const timer = setTimeout(() => {
+        removeTimers.delete(timer);
         setHearts((prev) => prev.filter((h) => h.id !== newHeart.id));
       }, newHeart.duration * 1000);
+
+      removeTimers.add(timer);
     }, 400);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      removeTimers.forEach(clearTimeout);
+    };
   }, []);
 
   return (
-    <div className="floating-hearts-container">
+    <div className="floating-hearts-container" aria-hidden="true">
       {hearts.map((heart) => (
         <span
           key={heart.id}
