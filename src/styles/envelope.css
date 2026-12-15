@@ -340,3 +340,29 @@
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 55%);
   pointer-events: none;
 }
+
+/* Letter: tighter paragraph spacing so more of it is visible at once */
+.letter p {
+  margin: 0 0 0.7em;
+  line-height: 1.45;
+}
+
+.letter p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Phones: a bigger envelope, and the letter can rise further out of it */
+@media (max-width: 600px) {
+  .envelope {
+    width: 86vw;
+  }
+
+  .letter {
+    padding: 14px;
+    max-height: 125%;
+  }
+
+  .letter p {
+    font-size: 1rem;
+  }
+}
