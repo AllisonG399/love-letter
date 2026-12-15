@@ -35,10 +35,6 @@ function getCardFromURL() {
 		// Remove the route prefix
 		const encoded = hash.replace("#/vs/", "");
 
-        console.log("Full URL:", window.location.href);
-        console.log("Hash:", hash);
-        console.log("Encoded:", encoded);
-
 		// Reject the URL if no card data is provided
 		if (!encoded) {
 
@@ -49,12 +45,8 @@ function getCardFromURL() {
 			};
 		}
 
-        console.log("Attempting to decode:", encoded);
-
 		// Decode the card data from the URL
 		const decoded = decodeData(encoded);
-
-        console.log("Decoded:", decoded);
 
 		// Make sure the decoded data is a valid object
 		if (!decoded || typeof decoded !== "object") {
@@ -127,11 +119,11 @@ function getCardFromURL() {
 }
 
 export default function ViewStory() {
-	const initialCard = getCardFromURL();
+	// Decode the card once, not on every render
+	const [initialCard] = useState(getCardFromURL);
+	const { card, invalid } = initialCard;
 
-	const [card, setCard] = useState(initialCard.card);
 	const [expired, setExpired] = useState(initialCard.expired);
-	const [invalid, setInvalid] = useState(initialCard.invalid);
 
 	// Password
 	const [enteredPasscode, setEnteredPasscode] = useState(""); // Entered password
@@ -139,8 +131,14 @@ export default function ViewStory() {
 	const [passcodeError, setPasscodeError] = useState("");     // Wrong password alert
 	const [unlocked, setUnlocked] = useState(false);            // Toggling unlocking card
 
-	const [timeLeft, setTimeLeft] = useState(null);
-	const [expirationAnnouncement, setExpirationAnnouncement] = useState("");
+	const [timeLeft, setTimeLeft] = useState(() =>
+		card ? card.expiresAt - Date.now() : null
+	);
+
+	// Announce the initial expiration time to screen readers
+	const [expirationAnnouncement] = useState(() =>
+		card ? `This Love Letter expires in ${formatTime(card.expiresAt - Date.now())}.` : ""
+	);
 
 	const [showReveal, setShowReveal] = useState(false);
 	
@@ -155,16 +153,6 @@ export default function ViewStory() {
 		if (!card) {
 			return;
 		}
-
-		// Calculate the initial time remaining until expiration
-		const initialTimeLeft = card.expiresAt - Date.now();
-
-		setTimeLeft(initialTimeLeft);
-
-		// Anounce the initial expiration time to screen readers
-		setExpirationAnnouncement(
-			`This Love Letter expires in ${formatTime(initialTimeLeft)}.`
-		);
 
 		// Update the remaining time every second
 		const interval = setInterval(() => {
@@ -336,7 +324,7 @@ export default function ViewStory() {
 	/* Story Scene Directions */
 	const sceneDirections = {
 		0: {
-			initial: "Ready to begin your love story? Story scene guidance will appear here."
+			initial: "Press Begin Love Story to open your card."
 		},
 		1: {
 			initial: "Click on the envelope to open it.",
@@ -615,8 +603,7 @@ export default function ViewStory() {
 					whileHover={
 						sceneComplete
 							? {
-								y: -6,
-								cursor: "pointer"
+								y: -6
 							}
 							: undefined
 					}
@@ -627,7 +614,6 @@ export default function ViewStory() {
 							y: 0,
 							boxShadow: "0 0 0 rgba(214, 91, 116, 0)",
 							borderColor: "transparent",
-							pointerEvents: "none",
 							transition: {
 								duration: 0.3,
 								ease: "easeOut",

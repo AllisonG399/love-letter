@@ -1,13 +1,10 @@
 import { useState, useEffect } from 'react';
 
 import Landing from './pages/Landing';
-import CreateType from './pages/CreateType';
 import CreateMessage from './pages/CreateMessage';
 import CreateStory from './pages/CreateStory';
 import ViewStory from './pages/ViewStory';
-import Expired from './pages/Expired';
 import ViewMessage from './pages/ViewMessage';
-import Intro from './storyScenes/IntroScene';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
@@ -23,15 +20,17 @@ export default function App() {
     window.location.hash || '#/'
   );
 
-  const isStoryLink = route.startsWith('#/vs/');
-
   // Tracks whether the current page has information that would be lost if the user navigates away
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
   // Listen for changes to the hash-based route
   useEffect(() => {
-    const onHashChange = () =>
+    const onHashChange = () => {
       setRoute(window.location.hash || '#/');
+
+      // Reset unsaved changes when leaving
+      setHasUnsavedChanges(false);
+    };
 
     window.addEventListener('hashchange', onHashChange);
 
@@ -39,18 +38,11 @@ export default function App() {
       window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  // Reset unsaved changes when leaving
-  useEffect(() => {
-    setHasUnsavedChanges(false);
-  }, [route]);
-
   const renderPage = () => {
     if (route.startsWith('#/vm/')) return <ViewMessage />;
     if (route.startsWith('#/vs/')) return <ViewStory />;
 
     switch (route) {
-      case '#/create':
-        return <CreateType />;
       case '#/create/message':
         return (
           <CreateMessage 
@@ -63,14 +55,6 @@ export default function App() {
             setHasUnsavedChanges={setHasUnsavedChanges}
           />
         );
-      case '#/expired':
-        return <Expired />;
-      case '#/view/message':
-        return <ViewMessage />;  
-      case '#/view/story':
-        return <ViewStory />;
-      case '#/scene/intro':
-        return <Intro />;
       case '#/':
       default:
         return <Landing />;

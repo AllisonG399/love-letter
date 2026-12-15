@@ -7,6 +7,23 @@ import stamp1 from "../assets/icons/stamp_1.png";
 import stamp2 from "../assets/icons/stamp_2.png";
 import stamp3 from "../assets/icons/stamp_3.png";
 
+/* Preview images are File objects, shared links use base64 strings.
+   Object URLs are cached so each card gets the same src on every render. */
+const imageUrlCache = new WeakMap();
+
+function getImageSrc(image) {
+
+    if (!(image instanceof File)) {
+        return image;
+    }
+
+    if (!imageUrlCache.has(image)) {
+        imageUrlCache.set(image, URL.createObjectURL(image));
+    }
+
+    return imageUrlCache.get(image);
+}
+
 export default function MemoriesScene({
     memories = [],
     onComplete,
@@ -23,33 +40,6 @@ export default function MemoriesScene({
 
     /* Current Memory */
     const memory = memories[currentMemory];
-    const [imageSrc, setImageSrc] = useState(null);
-
-    useEffect(() => {
-
-        if (!memory?.image) {
-        setImageSrc(null);
-        return;
-        }
-
-        /* File Object */
-        if (memory.image instanceof File) {
-
-            const url = URL.createObjectURL(memory.image);
-            setImageSrc(url);
-
-            /* Clean up the object URL when the memory changes/unmounts */
-            return () => {
-                URL.revokeObjectURL(url);
-            };
-        }
-
-        /* URL / base64 */
-        setImageSrc(memory.image);
-    }, [memory]);
-
-    /* Has Image? */
-    const hasImage = Boolean(memory?.image);
 
     /* Advance Memory */
     const advanceMemory = () => {
@@ -212,11 +202,7 @@ export default function MemoriesScene({
                                     isTopCard={isTopCard}
                                     isLastMemory={index === memories.length - 1}
                                     hasImage={stackHasImage}
-                                    imageSrc={
-                                        isTopCard && index === currentMemory 
-                                            ? imageSrc 
-                                            : stackMemory.image
-                                    }
+                                    imageSrc={getImageSrc(stackMemory.image)}
                                     variants={cardVariants}
                                     stamps={stamps}
                                     onSwipe={handleDragEnd}
@@ -378,7 +364,6 @@ function MemoryCard ({
             style={{
                 zIndex: 10 - position,
             }}
-            stamps={stamps}
             aria-label={isTopCard ? "Swipe to next memory" : undefined}
         >
 

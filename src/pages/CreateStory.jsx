@@ -45,7 +45,6 @@ export default function CreateStory({
     const [form, setForm] = useState(initialForm);
     const [showPasscode, setShowPasscode] = useState(false);
 
-    const [isPreviewing, setIsPreviewing] = useState(false);
 
     const confirmCancelRef = useRef(null);
     const confirmModalRef = useRef(null);
@@ -454,7 +453,7 @@ export default function CreateStory({
     /* Story Scene Directions */
 	const sceneDirections = {
 		0: {
-			initial: "Ready to begin your love story? Story scene guidance will appear here."
+			initial: "Press Begin Love Story to open your card."
 		},
 		1: {
 			initial: "Click on the envelope to open it.",
@@ -1335,8 +1334,7 @@ export default function CreateStory({
                                 whileHover={
                                     sceneComplete
                                         ? {
-                                            y: -6,
-                                            cursor: "pointer"
+                                            y: -6
                                         }
                                         : undefined
                                 }
@@ -1347,7 +1345,6 @@ export default function CreateStory({
                                         y: 0,
                                         boxShadow: "0 0 0 rgba(214, 91, 116, 0)",
                                         borderColor: "transparent",
-                                        pointerEvents: "none",
                                         transition: {
                                             duration: 0.3,
                                             ease: "easeOut",
