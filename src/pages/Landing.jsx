@@ -151,7 +151,7 @@ export default function ValentinesLanding() {
   };  
 
   return (
-    <main className={`landing`}>
+    <div className="page landing">
       
       {/* --- Intro Animation --- */}
       {introVisible && (
@@ -177,7 +177,6 @@ export default function ValentinesLanding() {
             type="button"
             className="skip-intro"
             onClick={skipIntro}
-            aria-label="Skip animation introduction and continue to Love Letter"
           >
             Skip Intro
           </button>
@@ -240,7 +239,6 @@ export default function ValentinesLanding() {
               whileHover={reduceMotion ? undefined : { y: -8 }}
               transition={{ duration: 0.10, ease: "easeOut" }}
               onClick={() => window.location.hash = '#/create/message'}
-              aria-label="Create a Static Card: A beautiful message, simply delivered"
             >
               <img
                 src={envelopeIcon}
@@ -262,7 +260,6 @@ export default function ValentinesLanding() {
               whileHover={reduceMotion ? undefined : { y: -8 }}
               transition={{ duration: 0.10, ease: "easeOut" }}
               onClick={() => window.location.hash = '#/create/story'}
-              aria-label="Create a Story Card: A guided, interactive love story"
             >
               <img
                 src={storyBookIcon}
@@ -281,6 +278,6 @@ export default function ValentinesLanding() {
 
         </>
       )}
-    </main>
+    </div>
   );
 }

@@ -40,8 +40,9 @@ export default function App() {
   }, []);
 
   const renderPage = () => {
-    if (route.startsWith('#/vm/')) return <ViewMessage />;
-    if (route.startsWith('#/vs/')) return <ViewStory />;
+    // key={route} remounts the viewer when a different card link is opened in the same tab
+    if (route.startsWith('#/vm/')) return <ViewMessage key={route} />;
+    if (route.startsWith('#/vs/')) return <ViewStory key={route} />;
 
     switch (route) {
       case '#/create/message':

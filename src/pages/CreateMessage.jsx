@@ -284,7 +284,7 @@ export default function CreateMessage({
   }, [generatedLink]);
 
   return (
-    <main className="create-message">
+    <div className="page create-message">
 
       {/* Hero */}
       <section className="hero">
@@ -686,7 +686,7 @@ export default function CreateMessage({
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

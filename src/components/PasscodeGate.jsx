@@ -25,7 +25,7 @@ export default function PasscodeGate({
   };
 
   return (
-    <main className="view-message">
+    <div className="page view-message">
 
       <section className="hero view-hero passcode-hero">
 
@@ -94,6 +94,6 @@ export default function PasscodeGate({
           Unlock
         </button>
       </form>
-    </main>
+    </div>
   );
 }

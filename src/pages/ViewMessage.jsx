@@ -51,7 +51,7 @@ export default function ViewMessage() {
   // -------------------------
   return (
 
-    <main className="view-message">
+    <div className="page view-message">
 
       {/* Hero */}
       <section className="hero view-hero">
@@ -110,6 +110,6 @@ export default function ViewMessage() {
           Send a Love Letter Back!
         </button>
       </div>
-    </main>
+    </div>
   );
 }

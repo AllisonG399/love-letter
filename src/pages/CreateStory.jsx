@@ -466,7 +466,7 @@ export default function CreateStory({
     }, [generatedLink]);
 
     return (
-        <main className="create-message">
+        <div className="page create-message">
 
             {/* Hero */}
             <section className="hero">
@@ -1192,7 +1192,7 @@ export default function CreateStory({
                     </div>
                 </div>
             </section>
-        </main>
+        </div>
     );
 }
 
